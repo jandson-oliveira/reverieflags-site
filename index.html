@@ -1,0 +1,310 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Reverie Flags — Gestão de funcionalidades</title>
+  <link rel="icon" href="favicon.ico" sizes="32x32">
+  <link rel="icon" href="reverie-favicon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --ink: #e8f7f7;
+      --muted: #94b5ba;
+      --teal-950: #06171b;
+      --teal-900: #09252b;
+      --teal-800: #103c45;
+      --teal-700: #17606a;
+      --cyan: #45d9e8;
+      --blue: #5799ff;
+      --orange: #ffb454;
+      --green: #43df9a;
+      --red: #ff6b78;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      color: var(--ink);
+      background: var(--teal-950);
+      font-family: Manrope, system-ui, sans-serif;
+      overflow-x: hidden;
+    }
+    body::before {
+      content: "";
+      position: fixed;
+      inset: -20%;
+      z-index: -2;
+      background:
+        radial-gradient(circle at 18% 16%, rgba(28, 132, 145, .28), transparent 30%),
+        radial-gradient(circle at 88% 64%, rgba(69, 217, 232, .12), transparent 28%),
+        linear-gradient(135deg, #061519 0%, #0b2b32 46%, #071a20 100%);
+    }
+    .code-field {
+      position: fixed;
+      inset: 84px 0 0;
+      bottom: 0;
+      overflow: hidden;
+      z-index: -1;
+      opacity: .2;
+      pointer-events: none;
+      mask-image: linear-gradient(to bottom, transparent 0%, black 8%, black 82%, transparent 100%);
+    }
+    .code-field > pre {
+      margin: 0;
+      color: #56bdca;
+      position: absolute;
+      left: 1vw;
+      width: 48vw;
+      min-height: 1800px;
+      font: 500 14px/2.05 "DM Mono", monospace;
+      white-space: pre;
+      transform: scale(1.02);
+      transform-origin: top left;
+      text-shadow: 0 0 18px rgba(149, 83, 255, .4);
+      animation: code-scroll 34s linear infinite;
+    }
+    .code-field > pre.code-stream-alt {
+      left: 51vw;
+      top: -18%;
+      opacity: .68;
+      animation-delay: -12s;
+      animation-duration: 39s;
+    }
+    @keyframes code-scroll {
+      from { transform: translate3d(0, 4%, 0) scale(1.02); }
+      to { transform: translate3d(0, -48%, 0) scale(1.02); }
+    }
+    .shell {
+      width: min(1180px, calc(100% - 48px));
+      margin: 0 auto;
+    }
+    header {
+      height: 142px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      position: relative;
+      z-index: 2;
+    }
+    .brand { display: flex; align-items: center; }
+    .brand-logo { display: block; width: 400px; height: auto; }
+    nav { display: flex; gap: 28px; align-items: center; color: var(--muted); font-size: 13px; }
+    nav a { color: inherit; text-decoration: none; }
+    nav a:hover { color: var(--ink); }
+    .nav-cta { color: #062026; background: #baf7f4; padding: 11px 17px; border-radius: 9px; font-weight: 800; }
+    .hero { display: flex; justify-content: center; padding: 76px 0 112px; min-height: 640px; text-align: center; }
+    .hero > div:first-child { max-width: 820px; }
+    .eyebrow { color: var(--orange); font: 500 12px "DM Mono", monospace; letter-spacing: .12em; text-transform: uppercase; }
+    h1 { margin: 19px auto 22px; max-width: 820px; font-size: clamp(42px, 5.4vw, 72px); line-height: 1.12; letter-spacing: -.04em; text-wrap: balance; }
+    h1 em { display: block; margin-top: .12em; font-style: normal; color: var(--cyan); }
+    .terminal-cursor {
+      display: inline-block;
+      width: .13em;
+      height: .94em;
+      margin: 0 .12em -.03em 0;
+      vertical-align: baseline;
+      border-radius: .035em;
+      background: #63e3e8;
+      box-shadow: 0 0 .22em rgba(69, 217, 232, .75);
+      animation: terminal-blink 1s steps(2, end) infinite;
+    }
+    .typing-line {
+      display: inline;
+    }
+    .typing-line.typing-secondary {
+      color: var(--ink);
+    }
+    .typing-line.typing-secondary .terminal-cursor {
+      display: inline-block;
+    }
+    .typing-text {
+      display: inline;
+      min-width: 1ch;
+    }
+    @keyframes terminal-blink {
+      0%, 48% { opacity: 1; }
+      49%, 100% { opacity: .2; }
+    }
+    .lead { max-width: 600px; margin-left: auto; margin-right: auto; color: #b7d5d8; font-size: 17px; line-height: 1.7; }
+    .lead-detail { margin-top: 7px; font-size: 14px; color: #9fc2c6; }
+    .actions { display: flex; justify-content: center; gap: 13px; margin-top: 32px; align-items: center; }
+    .button { border: 0; border-radius: 9px; padding: 14px 19px; font: 700 14px Manrope; text-decoration: none; }
+    .primary { color: #062026; background: linear-gradient(135deg, #8af3ed, #45d9e8); box-shadow: 0 10px 32px rgba(69, 217, 232, .23); }
+    .secondary { color: var(--ink); border: 1px solid rgba(104, 221, 229, .3); background: rgba(20, 72, 80, .38); backdrop-filter: blur(12px); }
+    .fine { margin-top: 16px; color: #6f9da3; font: 12px "DM Mono", monospace; }
+    .code-stage { position: relative; min-height: 460px; display: flex; align-items: center; justify-content: center; }
+    .code-glow { position: absolute; width: 80%; height: 65%; background: #218c9b; filter: blur(82px); opacity: .19; }
+    .code-card { position: relative; width: min(590px, 100%); padding: 28px 30px; border: 1px solid rgba(218, 187, 255, .28); border-radius: 18px; background: linear-gradient(145deg, rgba(47, 24, 70, .72), rgba(20, 10, 32, .58)); box-shadow: 0 34px 90px rgba(0,0,0,.3), inset 0 1px rgba(255,255,255,.13); backdrop-filter: blur(18px); transform: perspective(1000px) rotateY(-5deg) rotateX(2deg); }
+    .code-card::before { content: ""; position: absolute; inset: 0; border-radius: inherit; background: linear-gradient(115deg, rgba(255,255,255,.09), transparent 28%, transparent 74%, rgba(255, 139, 56, .06)); pointer-events: none; }
+    .code-head { display: flex; gap: 8px; align-items: center; margin-bottom: 20px; color: #a995bd; font: 11px "DM Mono"; }
+    .dot { width: 9px; height: 9px; border-radius: 50%; background: #603b7d; }
+    .dot:first-child { background: #ff7b55; }
+    .code-head span { margin-left: auto; }
+    .code-lines { margin: 0; color: #d1b3ff; font: 500 13px/2 "DM Mono", monospace; white-space: pre-wrap; text-shadow: 0 0 18px rgba(149, 83, 255, .28); animation: code-pulse 4s ease-in-out infinite alternate; }
+    .code-lines .orange { color: #ffab68; }
+    .code-lines .green { color: #68e4b0; }
+    .code-lines .muted { color: #826c99; }
+    @keyframes code-pulse { from { opacity: .74; transform: translateY(3px); } to { opacity: 1; transform: translateY(-3px); } }
+    .code-badge { display: inline-flex; gap: 8px; align-items: center; margin-top: 22px; color: #b6a8cc; font: 11px "DM Mono"; }
+    .code-badge i { width: 7px; height: 7px; border-radius: 50%; background: var(--green); box-shadow: 0 0 13px var(--green); }
+    .feature-strip { position: relative; display: grid; grid-template-columns: repeat(3, 1fr); gap: 0; padding: 0; overflow: hidden; border: 1px solid rgba(101, 209, 218, .28); border-radius: 18px; background: linear-gradient(110deg, rgba(10, 48, 56, .72), rgba(11, 58, 67, .42), rgba(10, 48, 56, .72)); background-size: 200% 100%; box-shadow: 0 18px 55px rgba(0,0,0,.12), inset 0 1px rgba(255,255,255,.08); backdrop-filter: blur(18px); animation: feature-sheen 10s ease-in-out infinite; }
+    .feature-strip::before { content: ""; position: absolute; left: 15%; right: 15%; top: 50%; height: 1px; background: linear-gradient(90deg, transparent, rgba(69,217,232,.28), transparent); pointer-events: none; }
+    .feature { position: relative; display: block; min-height: 126px; padding: 18px 24px 14px; border-right: 1px solid rgba(255,255,255,.12); border-top: 2px solid transparent; z-index: 1; transition: background .25s ease, transform .25s ease; }
+    .feature:hover { background: rgba(69,217,232,.06); transform: translateY(-2px); }
+    .feature:last-child { border: 0; }
+    .feature-icon { display: flex; align-items: center; justify-content: flex-start; width: 24px; height: 24px; color: #8fbec2; font-size: 0; border: 0; border-radius: 0; background: transparent; box-shadow: none; }
+    .feature-icon svg { display: block; width: 22px; height: 22px; overflow: visible; }
+    .feature-icon svg * { fill: none; stroke: currentColor; stroke-width: 1.6; stroke-linecap: round; stroke-linejoin: round; vector-effect: non-scaling-stroke; }
+    .feature strong { font-size: 13px; display: block; margin-top: 13px; letter-spacing: -.02em; }
+    .feature span { display: block; margin-top: 5px; color: var(--muted); font-size: 11px; line-height: 1.35; }
+    .feature small { display: block; margin-top: 7px; color: #6f9da3; font: 10px "DM Mono"; }
+    .feature::after { content: ""; display: block; width: 0; height: 2px; margin-top: 15px; background: currentColor; animation: feature-bar 4.5s ease-in-out infinite; }
+    .feature:nth-child(1), .feature:nth-child(2), .feature:nth-child(3) { --feature-accent: #8fbec2; color: var(--ink); border-top-color: rgba(143,190,194,.58); background: linear-gradient(180deg, rgba(101,152,158,.1), rgba(10,48,56,.08) 72%); }
+    .feature strong { color: var(--ink); }
+    .feature span { color: #b0cdd0; }
+    .feature small { color: color-mix(in srgb, var(--feature-accent) 72%, #6f9da3); }
+    .feature .feature-icon, .feature::after { color: var(--feature-accent); }
+    .feature:nth-child(1) .feature-icon, .feature:nth-child(2) .feature-icon, .feature:nth-child(3) .feature-icon { animation: none; }
+    .feature:nth-child(2)::after { animation-delay: 1.5s; }
+    .feature:nth-child(3)::after { animation-delay: 3s; }
+    @keyframes feature-bar { 0%, 100% { width: 0; opacity: .2; } 45%, 70% { width: 100%; opacity: 1; } }
+    .feature:nth-child(1) .feature-icon, .feature:nth-child(2) .feature-icon, .feature:nth-child(3) .feature-icon { animation: none; }
+    @keyframes feature-sheen { 0%, 70%, 100% { background-position: 0 0; } 85% { background-position: 100% 0; } }
+    .section { padding: 104px 0 0; }
+    .section-heading { max-width: 650px; margin-bottom: 32px; }
+    .section-kicker { color: var(--cyan); font: 500 11px "DM Mono"; letter-spacing: .14em; text-transform: uppercase; }
+    .section h2 { margin: 14px 0; font-size: clamp(32px, 4vw, 52px); line-height: 1.02; letter-spacing: -.07em; }
+    .section-heading p { color: var(--muted); font-size: 16px; line-height: 1.7; margin: 0; }
+    .value-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 14px; }
+    .value-card { min-height: 220px; padding: 23px; border: 1px solid rgba(101, 209, 218, .18); border-radius: 15px; background: rgba(10, 48, 56, .46); backdrop-filter: blur(15px); }
+    .value-icon { display: grid; place-items: center; width: 38px; height: 38px; margin-bottom: 30px; border-radius: 11px; color: var(--cyan); border: 1px solid rgba(69, 217, 232, .3); background: rgba(69, 217, 232, .1); font-size: 18px; }
+    .value-card:nth-child(2) .value-icon { color: var(--green); border-color: rgba(67, 223, 154, .3); background: rgba(67, 223, 154, .1); }
+    .value-card:nth-child(3) .value-icon { color: var(--orange); border-color: rgba(255, 180, 84, .3); background: rgba(255, 180, 84, .1); }
+    .value-card h3 { margin: 0 0 9px; font-size: 17px; letter-spacing: -.04em; }
+    .value-card p { margin: 0; color: var(--muted); font-size: 13px; line-height: 1.65; }
+    .steps { display: grid; grid-template-columns: repeat(4, 1fr); gap: 0; border-top: 1px solid rgba(101, 209, 218, .2); }
+    .step { position: relative; padding: 25px 22px 10px 0; border-right: 1px solid rgba(101, 209, 218, .16); }
+    .step:not(:first-child) { padding-left: 22px; }
+    .step:last-child { border-right: 0; }
+    .step-number { color: var(--cyan); font: 500 12px "DM Mono"; }
+    .step h3 { margin: 21px 0 9px; font-size: 16px; }
+    .step p { margin: 0; color: var(--muted); font-size: 12px; line-height: 1.6; }
+    .sdk-panel { display: grid; grid-template-columns: .8fr 1.2fr; gap: 36px; align-items: center; padding: 34px; border: 1px solid rgba(101, 209, 218, .2); border-radius: 18px; background: linear-gradient(135deg, rgba(14, 66, 75, .68), rgba(7, 31, 37, .58)); }
+    .sdk-panel h3 { margin: 0 0 13px; font-size: 25px; letter-spacing: -.06em; }
+    .sdk-panel p { margin: 0; color: var(--muted); line-height: 1.65; font-size: 14px; }
+    .sdk-code { position: relative; left: auto; top: auto; width: auto; min-height: 0; transform: none; animation: none; margin: 0; padding: 20px; border-radius: 12px; background: rgba(1, 15, 19, .58); color: #8ceaf0; font: 12px/1.9 "DM Mono"; overflow: hidden; }
+    .sdk-code .muted { color: #5e9299; }.sdk-code .orange { color: var(--orange); }.sdk-code .green { color: var(--green); }
+    .cta-panel { position: relative; overflow: hidden; margin: 104px 0 45px; padding: 54px 40px; text-align: center; border: 1px solid rgba(101, 209, 218, .28); border-radius: 20px; background: radial-gradient(circle at 50% 0, rgba(69, 217, 232, .19), transparent 55%), rgba(10, 48, 56, .64); }
+    .cta-panel h2 { margin: 0 auto 13px; max-width: 650px; }
+    .cta-panel p { margin: 0 auto 25px; max-width: 550px; color: var(--muted); line-height: 1.65; }
+    footer { display: flex; justify-content: space-between; padding: 25px 0 35px; color: #6f9da3; font: 11px "DM Mono"; }
+    footer .footer-links { display: flex; gap: 20px; }
+    footer a { color: inherit; text-decoration: none; }
+    @media (max-width: 850px) {
+      header { height: 118px; }
+      .brand-logo { width: min(310px, 64vw); }
+      nav a:not(:last-child) { display:none; }
+      .hero { padding-top: 45px; }
+      .feature-strip, .value-grid { grid-template-columns: 1fr; }
+      .feature { border-right: 0; border-bottom: 1px solid rgba(255,255,255,.1); padding: 16px 18px; }
+      .feature:last-child { border: 0; }
+      .steps { grid-template-columns: 1fr 1fr; gap: 0 18px; }
+      .step, .step:not(:first-child) { padding: 20px 0; border-right: 0; border-bottom: 1px solid rgba(101, 209, 218, .16); }
+      .sdk-panel { grid-template-columns: 1fr; padding: 25px; }
+      footer { display: block; } footer .footer-links { margin-top: 14px; }
+    }
+  </style>
+</head>
+<body>
+  <div class="code-field"><pre>from reverie_flags import ReverieClient
+
+reverie = ReverieClient(
+    sdk_key=os.environ["REVERIE_SDK_KEY"],
+    environment="production",
+)
+
+checkout_novo = reverie.flags.get(
+    "checkout_redesign",
+    default=False,
+    context={"plan": "pro", "region": "br"},
+)
+
+if checkout_novo:
+    render(NewCheckout())
+else:
+    render(LegacyCheckout())
+
+reverie.rollouts.update(
+    "recommendations_v2",
+    percentage=25,
+    audience="beta_users",
+)
+
+# Observe o impacto antes de ampliar o rollout.
+metrics = reverie.insights.events("recommendations_v2")
+
+if metrics.error_rate > 0.02:
+    reverie.flags.disable("recommendations_v2")
+    print("Rollout interrompido com segurança")</pre></div>
+  <div class="shell">
+    <header>
+      <a class="brand" href="#" aria-label="Reverie Flags — início"><img class="brand-logo" src="reverie-deploy-wordmark-01.svg" alt="Reverie Flags — Feature Management"></a>
+      <nav><a href="#produto">Produto</a><a href="#como-funciona">Como funciona</a><a href="#desenvolvedores">Desenvolvedores</a><a href="documentacao.html">Documentação</a><a href="https://flags.reverieflags.tech/app?login=1">Entrar</a></nav>
+    </header>
+    <main>
+      <section class="hero">
+        <div>
+          <div class="eyebrow">Gestão de funcionalidades para equipes que evoluem</div>
+          <h1><span class="typing-line"><span class="terminal-cursor" aria-hidden="true"></span><span class="typing-text">Seu próximo deploy não</span></span><br><span class="typing-text">precisa ser uma aposta!</span><br><em><span class="typing-line typing-secondary"><span class="terminal-cursor" aria-hidden="true"></span><span class="typing-text">Publique com controle.</span></span></em></h1>
+          <p class="lead">Controle o comportamento da sua aplicação sem novo deploy. Crie flags, libere por porcentagem e acompanhe cada mudança entre desenvolvimento, homologação e produção.</p>
+          <p class="lead lead-detail">Uma plataforma para feature flags, percentage rollout e operação segura de releases.</p>
+          <div class="actions"><a class="button primary" href="documentacao.html">Criar meu primeiro rollout</a><a class="button secondary" href="#como-funciona">Veja como funciona ↗</a></div>
+          <div class="fine">Versão beta por convite · Integração via HTTP para backends</div>
+        </div>
+        <div aria-hidden="true"></div>
+      </section>
+      <section class="feature-strip"><div class="feature"><div class="feature-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><rect x="4" y="4" width="16" height="4" rx="1"></rect><rect x="4" y="10" width="16" height="4" rx="1"></rect><rect x="4" y="16" width="16" height="4" rx="1"></rect></svg></div><strong>Controle por ambiente</strong><span>Desenvolvimento · homologação · produção</span><small>CONFIGURAÇÃO ISOLADA</small></div><div class="feature"><div class="feature-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M4.5 15a8 8 0 0 1 15 0"></path><path d="M12 12l4-4"></path><path d="M6.5 18h11"></path><path d="M7 15h.01M12 11h.01M17 15h.01"></path></svg></div><strong>Rollout determinístico</strong><span>25% dos usuários, sem variação</span><small>CONSISTÊNCIA GARANTIDA</small></div><div class="feature"><div class="feature-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M7 3.5h7l3 3V20.5H7z"></path><path d="M14 3.5v4h3"></path><path d="M9.5 12h5"></path><path d="M9.5 15h5"></path><path d="M9.5 18h3"></path><path d="M18.5 14.5a3.5 3.5 0 1 1-1 2.5"></path><path d="M18.5 14.5v2h-2"></path></svg></div><strong>Histórico rastreável</strong><span>Última alteração há 2 minutos</span><small>RESPONSÁVEL IDENTIFICADO</small></div></section>
+      <section class="section" id="produto">
+        <div class="section-heading"><div class="section-kicker">Recursos do Reverie Flags</div><h2>Tudo para controlar uma funcionalidade antes, durante e depois do release.</h2><p>Da primeira flag ao histórico da alteração, o Reverie Flags reúne as ferramentas que seu time precisa para operar mudanças com clareza e segurança.</p></div>
+        <div class="value-grid">
+          <article class="value-card"><div class="value-icon">◈</div><h3>Feature Flags</h3><p>Crie flags por projeto e ambiente, habilite ou desabilite funcionalidades e defina o percentual de liberação.</p></article>
+          <article class="value-card"><div class="value-icon">%</div><h3>Percentage Rollout</h3><p>Libere para 5%, 20%, 50% ou 100% dos usuários com avaliação determinística para manter a mesma decisão.</p></article>
+          <article class="value-card"><div class="value-icon">⌕</div><h3>Simulador de avaliação</h3><p>Informe uma flag e um identificador de usuário para conferir o resultado em um ambiente antes de alterar o release.</p></article>
+          <article class="value-card"><div class="value-icon">◎</div><h3>Multiempresa e multiambiente</h3><p>Organize organizações, projetos e ambientes independentes, cada um com suas próprias configurações.</p></article>
+          <article class="value-card"><div class="value-icon">♙</div><h3>Usuários e permissões</h3><p>A versão beta é por convite. Entre com a conta Google convidada e use os perfis Proprietário, Editor e Leitor para gerenciar o acesso.</p></article>
+          <article class="value-card"><div class="value-icon">⌘</div><h3>Chaves SDK e API</h3><p>Crie e revogue credenciais, integre por HTTP ou use o SDK para Go. O segredo aparece somente na criação.</p></article>
+          <article class="value-card"><div class="value-icon">↶</div><h3>Auditoria e histórico</h3><p>Veja a operação, o recurso afetado, o responsável e a data de cada alteração nas flags.</p></article>
+          <article class="value-card"><div class="value-icon">▥</div><h3>Dashboard e gráficos</h3><p>Acompanhe flags ativas, distribuição de rollout, membros da organização e atividade recente.</p></article>
+        </div>
+      </section>
+      <section class="section" id="como-funciona">
+        <div class="section-heading"><div class="section-kicker">Como funciona na prática</div><h2>Uma mudança. Um ambiente. Uma decisão verificável.</h2></div>
+        <div class="steps"><article class="step"><div class="step-number">01 / ORGANIZE</div><h3>Escolha o projeto</h3><p>Separe organizações, projetos e ambientes para cada aplicação e etapa do ciclo.</p></article><article class="step"><div class="step-number">02 / CONFIGURE</div><h3>Crie a flag</h3><p>Defina o estado inicial, o percentual e as regras que determinam quem será atendido.</p></article><article class="step"><div class="step-number">03 / SIMULE</div><h3>Teste um usuário</h3><p>Use o simulador para validar a avaliação de uma flag antes de liberar a mudança.</p></article><article class="step"><div class="step-number">04 / AUDITE</div><h3>Libere com rastreabilidade</h3><p>Acompanhe o dashboard e consulte o histórico para saber o que mudou e quem decidiu.</p></article></div>
+      </section>
+      <section class="section" id="desenvolvedores">
+        <div class="sdk-panel"><div><div class="section-kicker">Integração para developers</div><h3>Leve a decisão para o código com HTTP ou Go.</h3><p>Crie uma chave SDK, mantenha o segredo protegido e consulte flags na sua aplicação. O Reverie Flags oferece API HTTP e SDK para Go para integrar sem acoplar o release ao deploy.</p></div><pre class="sdk-code"><span class="muted">client</span> := reverie.<span class="green">NewClient</span>(<span class="orange">os.Getenv("REVERIE_SDK_KEY")</span>)
+
+checkout, err := client.Flags.<span class="orange">Get</span>(ctx, <span class="orange">"checkout_redesign"</span>, user)
+<span class="muted">if</span> err != nil {
+  <span class="green">return</span> err
+}
+
+<span class="muted">if</span> checkout.Enabled {
+  <span class="green">return</span> renderNewCheckout()
+}</pre></div>
+      </section>
+      <section class="cta-panel" id="precos"><h2>Seu próximo release pode chegar menor, mais rápido e mais seguro.</h2><p>Comece com uma flag, escolha o público certo e aumente o alcance quando a equipe confirmar que é hora.</p><a class="button primary" href="documentacao.html">Criar meu primeiro rollout</a></section>
+      <footer id="entrar"><span>© 2026 Reverie Flags</span><div class="footer-links"><a href="documentacao.html">Documentação</a><a href="https://flags.reverieflags.tech/app?login=1">Entrar por convite</a></div></footer>
+    </main>
+  </div>
+  <script>
+    const codeField = document.querySelector(".code-field");
+    const alternateStream = codeField.querySelector("pre").cloneNode(true);
+    alternateStream.classList.add("code-stream-alt");
+    codeField.appendChild(alternateStream);
+
+  </script>
+</body>
+</html>

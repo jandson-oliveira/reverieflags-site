@@ -1,0 +1,360 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Documentação | Reverie Flags</title>
+<link rel="icon" href="favicon.ico" sizes="32x32">
+  <link rel="icon" href="reverie-favicon.svg" type="image/svg+xml">
+<style>
+:root { color-scheme: dark; --ink: #e8f7f7; --muted: #a8c4c8; --cyan: #45d9e8; --line: #23505a; }
+* { box-sizing: border-box; }
+html { scroll-padding-top: 1.5rem; }
+body { margin: 0; background: radial-gradient(ellipse at top left, #103c45, #06171b 42rem); color: var(--ink); font: 1rem/1.75 Manrope, system-ui, sans-serif; }
+a { color: var(--cyan); text-underline-offset: .22em; }
+a:hover { color: var(--ink); }
+a:focus-visible { outline: 2px solid var(--cyan); outline-offset: 4px; border-radius: 2px; }
+.header, .layout { width: min(71rem, calc(100% - 3rem)); margin-inline: auto; }
+.header { display: flex; align-items: center; justify-content: space-between; gap: 1rem; min-height: 6rem; border-bottom: 1px solid var(--line); }
+.header img { display: block; width: clamp(10rem, 28vw, 19rem); height: auto; }
+.header a:last-child { font-size: .9rem; white-space: nowrap; }
+.layout { display: grid; grid-template-columns: minmax(12rem, 16rem) minmax(0, 1fr); gap: clamp(2rem, 6vw, 5rem); padding-block: 3rem 6rem; align-items: start; }
+.contents { position: sticky; top: 2rem; border-inline-start: 1px solid var(--line); padding-inline-start: 1.15rem; font-size: .9rem; }
+.contents strong { display: block; margin-block-end: .75rem; }
+.contents a { display: block; margin-block: .55rem; color: var(--muted); text-decoration: none; }
+.contents a:hover, .contents a:focus-visible { color: var(--cyan); }
+h1, h2, h3 { line-height: 1.22; text-wrap: balance; }
+h1 { margin: 0 0 1rem; font-size: clamp(2rem, 4vw, 3.3rem); letter-spacing: -.04em; }
+h2 { margin: 2.75rem 0 .8rem; padding-top: .8rem; border-top: 1px solid var(--line); font-size: clamp(1.38rem, 2.8vw, 1.75rem); }
+h3 { margin-top: 1.6rem; font-size: 1.12rem; }
+main > p:first-of-type { color: var(--muted); font-size: 1.08rem; }
+p, li, td, th { overflow-wrap: anywhere; }
+ol { padding-inline-start: 1.45rem; }
+li + li { margin-top: .5rem; }
+code { font: .9em/1.6 "DM Mono", ui-monospace, Consolas, monospace; color: #b7f3f6; }
+:not(pre) > code { padding: .1em .3em; border-radius: .25rem; background: #103039; }
+pre { overflow-x: auto; padding: 1.1rem 1.2rem; background: #041216; border: 1px solid var(--line); border-radius: .6rem; tab-size: 2; }
+table { width: 100%; border-collapse: collapse; font-size: .94rem; }
+th, td { padding: .65rem .8rem; border-bottom: 1px solid var(--line); text-align: start; vertical-align: top; }
+th { background: #09252b; }
+@media (max-width: 760px) {
+  .header, .layout { width: calc(100% - 2rem); }
+  .header { min-height: 5rem; }
+  .layout { grid-template-columns: minmax(0, 1fr); gap: 1.65rem; padding-block-start: 1.5rem; }
+  .contents { position: static; }
+  th, td { padding-inline: .45rem; }
+}
+</style>
+</head>
+<body>
+<header class="header">
+  <a href="index.html" aria-label="Reverie Flags — início"><img src="reverie-deploy-wordmark-01.svg" alt="Reverie Flags"></a>
+  <a href="index.html">Voltar à home</a>
+</header>
+<div class="layout">
+  <nav class="contents" aria-label="Seções da documentação">
+    <strong>Neste guia</strong>
+    <a href="#entre-na-beta-e-prepare-o-ambiente">1. Acesse a versão beta e prepare o ambiente</a>
+<a href="#simule-libere-e-acompanhe-uma-flag">2. Simule, libere e acompanhe uma flag</a>
+<a href="#avalie-a-flag-no-backend">3. Avalie a flag no backend</a>
+<a href="#autorize-o-repositorio-e-gere-o-token-do-scanner">4. Autorize o repositório e gere o token do scanner</a>
+<a href="#publique-as-referencias-no-azure-devops">5. Publique as referências no Azure DevOps</a>
+<a href="#confirme-a-importacao-e-teste-a-revogacao">6. Confirme a importação e teste a revogação</a>
+<a href="#depois-da-primeira-flag">Depois da primeira flag</a>
+<a href="#solucao-de-problemas">Solução de problemas</a>
+  </nav>
+  <main id="conteudo">
+    <h1 id="revarie-flags-beta-guia-de-inicio-rapido">Revarie Flags — guia de início rápido da versão beta</h1>
+<p>Use o Revarie Flags para ativar uma funcionalidade sem novo deploy depois que a aplicação estiver integrada à flag. Neste guia, você configura um checkout fictício em homologação, testa a liberação gradual, consulta a auditoria e conecta um repositório do Azure DevOps.</p>
+<h2 id="entre-na-beta-e-prepare-o-ambiente">1. Acesse a versão beta e prepare o ambiente</h2>
+<ol>
+<li>Abra o link do convite e entre com a conta Google correspondente ao e-mail convidado. O acesso à versão beta é por convite. <a href="https://flags.reverieflags.tech/app?login=1">Entrar no Revarie Flags</a></li>
+<li>No <a href="https://flags.reverieflags.tech/gh-console">console</a>, selecione a organização à qual recebeu acesso. Se recebeu um convite para uma equipe, confirme que a organização dessa equipe está selecionada no topo.</li>
+<li>Em <strong>Projetos</strong>, crie ou selecione o projeto da aplicação. Em <strong>Ambientes</strong>, crie ou selecione um ambiente de homologação.</li>
+<li>Em <strong>Feature Flags → Nova Flag</strong>, crie a flag <code>novo_checkout</code>. Comece com a flag desativada e salve. Use o seletor no topo para confirmar a organização, o projeto e o ambiente antes de editar.</li>
+</ol>
+<table>
+<thead>
+<tr>
+<th>Campo</th>
+<th>Exemplo fictício</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Organização</td>
+<td><code>empresa-exemplo</code></td>
+</tr>
+<tr>
+<td>Projeto</td>
+<td><code>loja</code></td>
+</tr>
+<tr>
+<td>Ambiente</td>
+<td><code>staging</code></td>
+</tr>
+<tr>
+<td>Chave da flag</td>
+<td><code>novo_checkout</code></td>
+</tr>
+<tr>
+<td>Identificador do repositório</td>
+<td><code>empresa-exemplo/loja-backend</code></td>
+</tr>
+</tbody>
+</table>
+<p>Cada ambiente tem sua configuração. Alterar a flag em <code>staging</code> aplica a mudança naquele ambiente. Ao passar para produção, selecione o ambiente correspondente e siga o fluxo de aprovação da sua equipe.</p>
+<h3 id="convide-a-equipe">Convide a equipe</h3>
+<p>Como <strong>Proprietário</strong>, abra <strong>Equipe e Acessos</strong>, informe o e-mail, selecione o perfil e confirme <strong>Enviar convite</strong>. Use <strong>Leitor</strong> para quem precisa consultar, <strong>Editor</strong> para quem precisa configurar flags e <strong>Proprietário</strong> para quem administra a equipe e as credenciais. A pessoa convidada deve abrir o convite com o mesmo e-mail.</p>
+<h2 id="simule-libere-e-acompanhe-uma-flag">2. Simule, libere e acompanhe uma flag</h2>
+<ol>
+<li>Em <strong>Feature Flags</strong>, abra <code>novo_checkout</code>. Confira o estado, o percentual e o ambiente. Para a primeira integração, use uma flag booleana sem regras adicionais.</li>
+<li>Em <strong>Avaliar Flags</strong>, selecione a flag, informe um identificador fictício e estável, como <code>usuario-teste-01</code>, e clique em <strong>Avaliar agora</strong>. Para uma flag desativada, espere <strong>Não liberada para este usuário</strong>.</li>
+<li>Na tela de detalhes da flag, ative-a, habilite o rollout se necessário e defina <strong>100%</strong> em homologação. Salve e repita a avaliação com o mesmo identificador. Espere <strong>Liberada para este usuário</strong>. Se a interface pedir aprovação, aguarde a publicação da mudança antes de repetir o teste.</li>
+<li>Para ensaiar a liberação parcial, reduza o rollout para <strong>20%</strong>, salve e avalie vários identificadores fictícios. Com a mesma configuração, repetir a avaliação para o mesmo identificador mantém a decisão. Em uma amostra pequena, a proporção observada pode variar. Use o mesmo identificador estável no backend.</li>
+<li>Use os contadores e filtros de <strong>Feature Flags</strong> para acompanhar estados e rollouts. Em <strong>Auditoria</strong>, procure a flag e confira a data, a operação e o responsável registrados. Para interromper o ensaio, desative a flag, salve, confirme que ela deixou de ser liberada e confira a alteração na auditoria.</li>
+</ol>
+<h2 id="avalie-a-flag-no-backend">3. Avalie a flag no backend</h2>
+<p>Peça ao <strong>Proprietário</strong> uma chave SDK autorizada para seu ambiente. Em <strong>Chaves SDK</strong>, o proprietário pode gerenciar as chaves da organização. Armazene o valor no gerenciador de segredos do backend como <code>REVARIE_SDK_TOKEN</code>. Mantenha a chave no servidor, fora do navegador, do aplicativo distribuído e do repositório.</p>
+<p>O SDK Go e os exemplos HTTP consultam o mesmo serviço de avaliação. Use um identificador interno estável e opaco, sem e-mail ou nome. Quando houver falha, os exemplos mantêm o checkout atual. Registre falhas no backend sem incluir o segredo nem identificadores pessoais.</p>
+<h3 id="sdk-go-da-instalacao-a-primeira-avaliacao">SDK Go — da instalação à primeira avaliação</h3>
+<p>Use o SDK em serviços Go para avaliar flags booleanas. O cliente cuida da URL, do cabeçalho de autenticação, do timeout e da validação da resposta. Use <code>EvaluateTenant</code> quando precisar distinguir uma falha de uma flag desativada. Use <code>TenantEnabledOrDefault</code> quando o serviço puder aplicar diretamente o valor padrão escolhido pela aplicação.</p>
+<ol>
+<li><p>Instale o Go <strong>1.25 ou superior</strong>. Depois de aceitar o convite e entrar no console, selecione a organização, o projeto e o ambiente. Abra <strong>Integrar aplicação → Baixar SDK Go</strong> para obter o pacote <strong><code>revarie-flags-sdk-go-0.1.0-beta.1.zip</code></strong>. Confira o SHA-256 do ZIP antes de extrair.</p>
+<ul>
+<li>Windows (PowerShell): <code>Get-FileHash ./revarie-flags-sdk-go-0.1.0-beta.1.zip -Algorithm SHA256</code></li>
+<li>Linux: <code>sha256sum revarie-flags-sdk-go-0.1.0-beta.1.zip</code></li>
+<li>macOS: <code>shasum -a 256 revarie-flags-sdk-go-0.1.0-beta.1.zip</code></li>
+<li>SHA-256 esperado: <code>8ae4d2b8e0866724a51f795b9945ed233a1592354e426853320db38ded7d7262</code></li>
+</ul>
+<p>Extraia o ZIP. A pasta <code>revarie-flags-sdk</code> já contém o <code>go.mod</code>, o código do SDK e um arquivo <code>VERSION</code> com a versão distribuída. O <code>v0.0.0</code> no comando abaixo representa a dependência local.</p>
+</li>
+<li><p>Na pasta ao lado de <code>revarie-flags-sdk</code>, execute os comandos abaixo. Se já tiver um módulo Go no seu serviço, execute apenas o comando <code>go mod edit</code> na raiz dele e ajuste o caminho até a cópia do SDK.</p>
+</li>
+</ol>
+<pre><code class="language-sh">mkdir revarie-demo
+cd revarie-demo
+go mod init exemplo.local/revarie-demo
+go mod edit '-require=revarie-flags@v0.0.0' '-replace=revarie-flags=../revarie-flags-sdk'
+</code></pre>
+<ol start="3">
+<li>No console, confirme que a flag booleana <code>novo_checkout</code> existe em homologação. Configure <code>REVARIE_SDK_TOKEN</code> com a chave SDK autorizada para esse ambiente. Separe os identificadores da organização, do projeto e do ambiente.</li>
+<li>Salve o código como <code>main.go</code> em <code>revarie-demo</code>. Troque os identificadores fictícios pelos do console. Em <code>BaseURL</code>, use somente a origem HTTPS, sem barra final.</li>
+</ol>
+<pre><code class="language-go">package main
+
+import (
+	&quot;context&quot;
+	&quot;fmt&quot;
+	&quot;log&quot;
+	&quot;os&quot;
+
+	flagsdk &quot;revarie-flags/sdk/go&quot;
+)
+
+func main() {
+	token := os.Getenv(&quot;REVARIE_SDK_TOKEN&quot;)
+	if token == &quot;&quot; {
+		log.Fatal(&quot;Configure REVARIE_SDK_TOKEN antes de executar.&quot;)
+	}
+
+	client := &amp;flagsdk.Client{
+		BaseURL:  &quot;https://flags.reverieflags.tech&quot;,
+		SDKToken: token,
+	}
+	resultado, err := client.EvaluateTenant(
+		context.Background(), &quot;empresa-exemplo&quot;, &quot;loja&quot;, &quot;staging&quot;,
+		&quot;novo_checkout&quot;, &quot;usuario-teste-01&quot;,
+	)
+	if err != nil {
+		log.Print(&quot;Falha ao avaliar a flag: &quot;, err)
+		fmt.Println(&quot;novo_checkout=false (valor padrão)&quot;)
+		return
+	}
+	fmt.Printf(&quot;%s=%t\n&quot;, resultado.Key, resultado.Enabled)
+}
+</code></pre>
+<ol start="5">
+<li>Execute <code>go mod tidy</code> e depois <code>go run .</code>. Com a flag desativada, espere <code>novo_checkout=false</code>. Ative a flag, defina a liberação em <strong>100%</strong>, salve e execute o mesmo comando. Espere <code>novo_checkout=true</code>. Se houver falha de avaliação, a saída identifica o uso do valor padrão.</li>
+</ol>
+<h3 id="quando-usar-a-api-http-diretamente">Quando usar a API HTTP diretamente</h3>
+<p>Prefira o <strong>SDK Go</strong> para serviços Go que possam incorporar o módulo. Use a <strong>API HTTP</strong> em backends de outras linguagens, em automações simples ou quando seu serviço Go já padroniza o cliente HTTP e controla timeout, erros e observabilidade. Em ambos os casos, guarde a chave SDK no backend. Para uma avaliação booleana por HTTP, envie <code>GET /v2/sdk/orgs/{org}/projects/{projeto}/environments/{ambiente}/evaluate/{flag}</code> com o cabeçalho <code>X-Revarie-SDK-Token</code> e, em um rollout por usuário, o parâmetro <code>user_id</code>.</p>
+<h3 id="exemplo-http-em-node.js-22-ou-superior">Exemplo HTTP em Node.js 22 ou superior</h3>
+<pre><code class="language-js">export async function novoCheckoutAtivo(usuarioId) {
+  const token = process.env.REVARIE_SDK_TOKEN;
+  if (!token || !usuarioId) return false;
+
+  const ambiente =
+    'https://flags.reverieflags.tech/v2/sdk/orgs/empresa-exemplo/projects/loja/environments/staging';
+  const flag = 'novo_checkout';
+  const url = new URL(`${ambiente}/evaluate/${flag}`);
+  url.searchParams.set('user_id', usuarioId);
+
+  try {
+    const resposta = await fetch(url, {
+      headers: { 'X-Revarie-SDK-Token': token },
+      redirect: 'error',
+      signal: AbortSignal.timeout(2000),
+    });
+    if (!resposta.ok) return false;
+    const resultado = await resposta.json();
+    return resultado.key === flag &amp;&amp; resultado.enabled === true;
+  } catch {
+    return false;
+  }
+}
+</code></pre>
+<h3 id="exemplo-http-em-go-com-a-biblioteca-padrao">Exemplo HTTP em Go com a biblioteca padrão</h3>
+<pre><code class="language-go">package checkout
+
+import (
+	&quot;context&quot;
+	&quot;encoding/json&quot;
+	&quot;net/http&quot;
+	&quot;net/url&quot;
+	&quot;os&quot;
+	&quot;time&quot;
+)
+
+var revarieClient = &amp;http.Client{
+	Timeout: 2 * time.Second,
+	CheckRedirect: func(_ *http.Request, _ []*http.Request) error {
+		return http.ErrUseLastResponse
+	},
+}
+
+func NovoCheckoutAtivo(ctx context.Context, usuarioID string) bool {
+	token := os.Getenv(&quot;REVARIE_SDK_TOKEN&quot;)
+	if token == &quot;&quot; || usuarioID == &quot;&quot; {
+		return false
+	}
+
+	const ambiente = &quot;https://flags.reverieflags.tech/v2/sdk/orgs/empresa-exemplo/projects/loja/environments/staging&quot;
+	const flag = &quot;novo_checkout&quot;
+	params := url.Values{&quot;user_id&quot;: {usuarioID}}
+	req, err := http.NewRequestWithContext(ctx, http.MethodGet,
+		ambiente+&quot;/evaluate/&quot;+flag+&quot;?&quot;+params.Encode(), nil)
+	if err != nil {
+		return false
+	}
+	req.Header.Set(&quot;X-Revarie-SDK-Token&quot;, token)
+
+	resp, err := revarieClient.Do(req)
+	if err != nil {
+		return false
+	}
+	defer resp.Body.Close()
+	if resp.StatusCode != http.StatusOK {
+		return false
+	}
+
+	var resultado struct {
+		Key     string `json:&quot;key&quot;`
+		Enabled bool   `json:&quot;enabled&quot;`
+	}
+	if err := json.NewDecoder(resp.Body).Decode(&amp;resultado); err != nil {
+		return false
+	}
+	return resultado.Key == flag &amp;&amp; resultado.Enabled
+}
+</code></pre>
+<p>Substitua os identificadores fictícios pelos do seu console. Use o retorno para escolher o checkout novo ou o atual. Em homologação, confirme o comportamento da aplicação com a flag desligada e ligada a 100%. Depois simule uma falha de rede e confirme que o checkout atual continua disponível.</p>
+<h2 id="autorize-o-repositorio-e-gere-o-token-do-scanner">4. Autorize o repositório e gere o token do scanner</h2>
+<ol>
+<li>Como <strong>Proprietário</strong>, selecione o projeto e o ambiente de homologação. Abra <a href="https://flags.reverieflags.tech/gh-console#integrate">Integrar aplicação</a>.</li>
+<li>Informe o repositório no formato <code>organização/repositório</code>, como <code>empresa-exemplo/loja-backend</code>. Clique em <strong>Autorizar repositório neste ambiente</strong>.</li>
+<li>Em <strong>Tokens de serviço do scanner</strong>, selecione o repositório, informe a validade em dias e clique em <strong>Gerar token de serviço</strong>. A interface permite de 1 a 90 dias e exibe o valor uma única vez.</li>
+<li>No Azure DevOps, edite a pipeline do repositório, abra <strong>Variables</strong>, crie <code>REVARIE_SCANNER_TOKEN</code> e marque <strong>Keep this value secret</strong>. Mapeie essa variável somente na etapa que executa o scanner. <a href="https://learn.microsoft.com/en-us/azure/devops/pipelines/process/set-secret-variables">Variáveis secretas no Azure Pipelines</a></li>
+</ol>
+<p>O token de serviço autoriza a publicação de referências no escopo da organização, do projeto, do ambiente e do repositório selecionados. A CI executa sem sessão de proprietário. A chave SDK fica no backend e serve à avaliação de flags.</p>
+<h2 id="publique-as-referencias-no-azure-devops">5. Publique as referências no Azure DevOps</h2>
+<p>O exemplo usa um agente Windows e um repositório Go. Peça à equipe do Revarie a versão do executável <code>revarie-scan.exe</code> compatível com <code>--auth scanner</code> e disponibilize-a no <code>PATH</code> do agente. O agente precisa de Git, acesso ao seu repositório e saída HTTPS para o Revarie. Se a pipeline já faz checkout, reaproveite a etapa existente e rode o scanner logo depois, antes de gerar arquivos no repositório.</p>
+<pre><code class="language-yaml">steps:
+  - checkout: self
+    clean: true
+    persistCredentials: false
+
+  - powershell: |
+      $ErrorActionPreference = 'Stop'
+      $scannerArgs = @(
+        '--root', $env:BUILD_SOURCESDIRECTORY
+        '--repository', 'empresa-exemplo/loja-backend'
+        '--flags', 'novo_checkout'
+        '--api', 'https://flags.reverieflags.tech'
+        '--org', 'empresa-exemplo'
+        '--project', 'loja'
+        '--environment', 'staging'
+        '--publish', '--auth', 'scanner'
+      )
+      $null = &amp; revarie-scan.exe @scannerArgs
+      if ($LASTEXITCODE -ne 0) { throw 'Falha na publicação de referências.' }
+    displayName: Publicar referências de flags no Revarie
+    condition: and(succeeded(), eq(variables['Build.SourceBranch'], 'refs/heads/main'))
+    env:
+      REVARIE_SCANNER_TOKEN: $(REVARIE_SCANNER_TOKEN)
+</code></pre>
+<p>A condição do exemplo executa a etapa apenas na <code>main</code>. Se sua branch principal tiver outro nome, ajuste a condição. Execute manualmente na branch de confiança para a primeira verificação. Restrinja o segredo à pipeline e às pessoas autorizadas a editá-la. <a href="https://learn.microsoft.com/en-us/azure/devops/pipelines/yaml-schema/steps-checkout">Checkout no Azure Pipelines</a></p>
+<p>O scanner lê o commit no agente. A etapa envia ao Revarie os metadados da análise, incluindo a chave da flag, o identificador do repositório, o commit e, quando encontrados, os caminhos relativos e as linhas das referências. O código-fonte permanece no repositório e no agente que fez o checkout. O exemplo descarta o relatório emitido no terminal. A equipe do cliente deve decidir quais repositórios podem compartilhar os metadados.</p>
+<p>Para repositórios JavaScript ou TypeScript, solicite a CLI Node do scanner. Use Node.js 22 ou superior, instale as dependências fixadas da CLI e substitua a chamada ao executável por <code>node caminho/scan-cli.mjs @scannerArgs</code> na etapa PowerShell. Os argumentos de escopo e a variável secreta são os mesmos.</p>
+<h2 id="confirme-a-importacao-e-teste-a-revogacao">6. Confirme a importação e teste a revogação</h2>
+<ol>
+<li>Faça commit de uma referência literal a <code>novo_checkout</code> em um arquivo Go da aplicação e execute a pipeline. Para uma flag importada, confira <code>imported=1</code> no log.</li>
+<li>Volte ao console, selecione o mesmo projeto e ambiente e abra <a href="https://flags.reverieflags.tech/gh-console#code-references">Referências de código</a>. Confirme repositório, commit, arquivo e linha. A análise tem cobertura parcial. Chaves montadas dinamicamente podem aparecer sem referência.</li>
+<li>Em <strong>Integrar aplicação → Tokens de serviço do scanner</strong>, clique em <strong>Revogar token → Confirmar revogação</strong>. Rode novamente a pipeline com o mesmo valor na variável secreta. O resultado esperado é <strong>HTTP 401</strong> e <code>imported=0</code>.</li>
+<li>Para voltar a publicar, gere um token novo, substitua o segredo no Azure e execute a pipeline novamente. Em uma rotação programada, valide o token novo na pipeline antes de revogar o anterior.</li>
+</ol>
+<h2 id="depois-da-primeira-flag">Depois da primeira flag</h2>
+<table>
+<thead>
+<tr>
+<th>Quando precisar</th>
+<th>Passos no console</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Comparar homologação e produção</td>
+<td>No mesmo projeto, abra <strong>Feature Flags → Comparar ambientes</strong>. Selecione os dois ambientes e confira as diferenças antes de ajustar a configuração do destino.</td>
+</tr>
+<tr>
+<td>Liberar para um grupo ou plano</td>
+<td>Na flag booleana, abra <strong>Targeting</strong>, configure a regra e use <strong>Simular regras</strong>. Teste um contexto que atende à regra e outro que fica de fora. Publique ou solicite aprovação, conforme a política do ambiente.</td>
+</tr>
+<tr>
+<td>Entregar valores diferentes</td>
+<td>Para uma flag multivariada, abra <strong>Variantes</strong>, defina a variante padrão e configure as demais. Use <strong>Simular variantes</strong> e confirme na aplicação o valor e o tipo retornados. Publique ou solicite aprovação. Os exemplos de backend deste guia avaliam flags booleanas.</td>
+</tr>
+<tr>
+<td>Acompanhar uma aprovação</td>
+<td>Quando o ambiente exigir revisão, solicite a aprovação na tela da flag e acompanhe a decisão em <strong>Release Guard</strong>. Confirme a publicação em <strong>Auditoria</strong> e avalie a flag novamente.</td>
+</tr>
+</tbody>
+</table>
+<h2 id="solucao-de-problemas">Solução de problemas</h2>
+<table>
+<thead>
+<tr>
+<th>Se acontecer</th>
+<th>Confira</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>O token recebe HTTP 401 antes da revogação</td>
+<td>Confira o mapeamento do segredo na etapa, a validade do token e os identificadores do ambiente e do repositório.</td>
+</tr>
+<tr>
+<td>A importação funciona, mas falta arquivo ou linha</td>
+<td>Confira o projeto e o ambiente no console e se a chave existe como literal em um arquivo Go no commit analisado.</td>
+</tr>
+<tr>
+<td>A aplicação sempre usa o checkout atual</td>
+<td>Confira a chave SDK, o ambiente, o estado da flag e a liberação. Verifique também se a aplicação consegue acessar o endpoint por HTTPS.</td>
+</tr>
+</tbody>
+</table>
+
+  </main>
+</div>
+</body>
+</html>

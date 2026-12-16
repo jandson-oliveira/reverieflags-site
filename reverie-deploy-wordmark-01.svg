@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 420 128" role="img" aria-labelledby="title desc">
+  <title id="title">Reverie Flags</title>
+  <desc id="desc">The Three State Package icon with the Reverie Flags wordmark and Feature Management subtitle.</desc>
+  <g transform="translate(0 0)" fill="none" stroke="#7CE2D0" stroke-linecap="round" stroke-linejoin="round">
+    <path d="m18 39 30-15 30 15-30 15Z" stroke-width="5"/>
+    <path d="M18 39v29l30 15 30-15V39M48 54v29" stroke-width="5"/>
+    <path d="m18 54 30-15 30 15-30 15Z" stroke-width="5"/>
+    <path d="M18 54v29l30 15 30-15V54M48 69v29" stroke-width="5"/>
+  </g>
+  <g font-family="Nunito Sans, Arial Rounded MT Bold, Arial, sans-serif" fill="#F7F7F7">
+    <text x="94" y="58" font-size="27" font-weight="800" letter-spacing="-0.8">Reverie Flags</text>
+    <text x="96" y="82" font-size="13" font-weight="600" fill="#D9D4F5" letter-spacing="0.2">Feature Management</text>
+  </g>
+</svg>
