@@ -200,7 +200,7 @@
     .cta-panel h2 { margin: 0 auto 13px; max-width: 650px; }
     .cta-panel p { margin: 0 auto 25px; max-width: 550px; color: var(--muted); line-height: 1.65; }
     footer { display: flex; justify-content: space-between; padding: 25px 0 35px; color: #6f9da3; font: 11px "DM Mono"; }
-    footer .footer-links { display: flex; gap: 20px; }
+    footer .footer-links { display: flex; flex-wrap: wrap; gap: 12px 20px; }
     footer a { color: inherit; text-decoration: none; }
     @media (max-width: 850px) {
       header { height: 118px; }
@@ -251,7 +251,7 @@ if metrics.error_rate > 0.02:
   <div class="shell">
     <header>
       <a class="brand" href="#" aria-label="Reverie Flags — início"><img class="brand-logo" src="reverie-deploy-wordmark-01.svg" alt="Reverie Flags — Feature Management"></a>
-      <nav><a href="#produto">Produto</a><a href="#como-funciona">Como funciona</a><a href="#desenvolvedores">Desenvolvedores</a><a href="documentacao.html">Documentação</a><a href="https://flags.reverieflags.tech/app?login=1">Entrar</a></nav>
+      <nav><a href="#produto">Produto</a><a href="#como-funciona">Como funciona</a><a href="#desenvolvedores">Desenvolvedores</a><a href="documentacao.html">Documentação</a><a href="https://flags.reverieflags.tech/app?login=1">Já tenho acesso</a></nav>
     </header>
     <main>
       <section class="hero">
@@ -260,8 +260,8 @@ if metrics.error_rate > 0.02:
           <h1><span class="typing-line"><span class="terminal-cursor" aria-hidden="true"></span><span class="typing-text">Seu próximo deploy não</span></span><br><span class="typing-text">precisa ser uma aposta!</span><br><em><span class="typing-line typing-secondary"><span class="terminal-cursor" aria-hidden="true"></span><span class="typing-text">Publique com controle.</span></span></em></h1>
           <p class="lead">Controle o comportamento da sua aplicação sem novo deploy. Crie flags, libere por porcentagem e acompanhe cada mudança entre desenvolvimento, homologação e produção.</p>
           <p class="lead lead-detail">Uma plataforma para feature flags, percentage rollout e operação segura de releases.</p>
-          <div class="actions"><a class="button primary" href="documentacao.html">Criar meu primeiro rollout</a><a class="button secondary" href="#como-funciona">Veja como funciona ↗</a></div>
-          <div class="fine">Versão beta por convite · Integração via HTTP para backends</div>
+          <div class="actions"><a class="button primary" href="https://docs.google.com/forms/d/e/1FAIpQLScDYGO_maijk1XIBpjnDtN_0RaMBvjLpR6H-EaWvSyrPKbC6g/viewform">Solicitar convite</a><a class="button secondary" href="https://flags.reverieflags.tech/app?login=1">Já tenho acesso</a></div>
+          <div class="fine">Versão beta por convite. Se aprovarmos seu pedido, você receberá o convite por e-mail.</div>
         </div>
         <div aria-hidden="true"></div>
       </section>
@@ -296,7 +296,7 @@ checkout, err := client.Flags.<span class="orange">Get</span>(ctx, <span class="
 }</pre></div>
       </section>
       <section class="cta-panel" id="precos"><h2>Seu próximo release pode chegar menor, mais rápido e mais seguro.</h2><p>Comece com uma flag, escolha o público certo e aumente o alcance quando a equipe confirmar que é hora.</p><a class="button primary" href="documentacao.html">Criar meu primeiro rollout</a></section>
-      <footer id="entrar"><span>© 2026 Reverie Flags</span><div class="footer-links"><a href="documentacao.html">Documentação</a><a href="https://flags.reverieflags.tech/app?login=1">Entrar por convite</a></div></footer>
+      <footer id="entrar"><span>© 2026 Reverie Flags</span><div class="footer-links"><a href="documentacao.html">Documentação</a><a href="https://docs.google.com/forms/d/e/1FAIpQLScDYGO_maijk1XIBpjnDtN_0RaMBvjLpR6H-EaWvSyrPKbC6g/viewform">Solicitar convite</a><a href="https://flags.reverieflags.tech/app?login=1">Já tenho acesso</a></div></footer>
     </main>
   </div>
   <script>
