@@ -69,7 +69,7 @@ th { background: #09252b; }
 <h2 id="entre-na-beta-e-prepare-o-ambiente">1. Acesse a versão beta e prepare o ambiente</h2>
 <ol>
 <li>Abra o link do convite e entre com a conta Google correspondente ao e-mail convidado. O acesso à versão beta é por convite. <a href="https://app.reverieflags.tech/app?login=1">Entrar no Revarie Flags</a></li>
-<li>No <a href="https://flags.reverieflags.tech/gh-console">console</a>, selecione a organização à qual recebeu acesso. Se recebeu um convite para uma equipe, confirme que a organização dessa equipe está selecionada no topo.</li>
+<li>No <a href="https://app.reverieflags.tech/gh-console">console</a>, selecione a organização à qual recebeu acesso. Se recebeu um convite para uma equipe, confirme que a organização dessa equipe está selecionada no topo.</li>
 <li>Em <strong>Projetos</strong>, crie ou selecione o projeto da aplicação. Em <strong>Ambientes</strong>, crie ou selecione um ambiente de homologação.</li>
 <li>Em <strong>Feature Flags → Nova Flag</strong>, crie a flag <code>novo_checkout</code>. Comece com a flag desativada e salve. Use o seletor no topo para confirmar a organização, o projeto e o ambiente antes de editar.</li>
 </ol>
@@ -165,7 +165,7 @@ func main() {
 	}
 
 	client := &amp;flagsdk.Client{
-		BaseURL:  &quot;https://flags.reverieflags.tech&quot;,
+		BaseURL:  &quot;https://app.reverieflags.tech&quot;,
 		SDKToken: token,
 	}
 	resultado, err := client.EvaluateTenant(
@@ -191,7 +191,7 @@ func main() {
   if (!token || !usuarioId) return false;
 
   const ambiente =
-    'https://flags.reverieflags.tech/v2/sdk/orgs/empresa-exemplo/projects/loja/environments/staging';
+    'https://app.reverieflags.tech/v2/sdk/orgs/empresa-exemplo/projects/loja/environments/staging';
   const flag = 'novo_checkout';
   const url = new URL(`${ambiente}/evaluate/${flag}`);
   url.searchParams.set('user_id', usuarioId);
@@ -235,7 +235,7 @@ func NovoCheckoutAtivo(ctx context.Context, usuarioID string) bool {
 		return false
 	}
 
-	const ambiente = &quot;https://flags.reverieflags.tech/v2/sdk/orgs/empresa-exemplo/projects/loja/environments/staging&quot;
+	const ambiente = &quot;https://app.reverieflags.tech/v2/sdk/orgs/empresa-exemplo/projects/loja/environments/staging&quot;
 	const flag = &quot;novo_checkout&quot;
 	params := url.Values{&quot;user_id&quot;: {usuarioID}}
 	req, err := http.NewRequestWithContext(ctx, http.MethodGet,
@@ -267,7 +267,7 @@ func NovoCheckoutAtivo(ctx context.Context, usuarioID string) bool {
 <p>Substitua os identificadores fictícios pelos do seu console. Use o retorno para escolher o checkout novo ou o atual. Em homologação, confirme o comportamento da aplicação com a flag desligada e ligada a 100%. Depois simule uma falha de rede e confirme que o checkout atual continua disponível.</p>
 <h2 id="autorize-o-repositorio-e-gere-o-token-do-scanner">4. Autorize o repositório e gere o token do scanner</h2>
 <ol>
-<li>Como <strong>Proprietário</strong>, selecione o projeto e o ambiente de homologação. Abra <a href="https://flags.reverieflags.tech/gh-console#integrate">Integrar aplicação</a>.</li>
+<li>Como <strong>Proprietário</strong>, selecione o projeto e o ambiente de homologação. Abra <a href="https://app.reverieflags.tech/gh-console#integrate">Integrar aplicação</a>.</li>
 <li>Informe o repositório no formato <code>organização/repositório</code>, como <code>empresa-exemplo/loja-backend</code>. Clique em <strong>Autorizar repositório neste ambiente</strong>.</li>
 <li>Em <strong>Tokens de serviço do scanner</strong>, selecione o repositório, informe a validade em dias e clique em <strong>Gerar token de serviço</strong>. A interface permite de 1 a 90 dias e exibe o valor uma única vez.</li>
 <li>No Azure DevOps, edite a pipeline do repositório, abra <strong>Variables</strong>, crie <code>REVARIE_SCANNER_TOKEN</code> e marque <strong>Keep this value secret</strong>. Mapeie essa variável somente na etapa que executa o scanner. <a href="https://learn.microsoft.com/en-us/azure/devops/pipelines/process/set-secret-variables">Variáveis secretas no Azure Pipelines</a></li>
@@ -286,7 +286,7 @@ func NovoCheckoutAtivo(ctx context.Context, usuarioID string) bool {
         '--root', $env:BUILD_SOURCESDIRECTORY
         '--repository', 'empresa-exemplo/loja-backend'
         '--flags', 'novo_checkout'
-        '--api', 'https://flags.reverieflags.tech'
+        '--api', 'https://app.reverieflags.tech'
         '--org', 'empresa-exemplo'
         '--project', 'loja'
         '--environment', 'staging'
@@ -305,7 +305,7 @@ func NovoCheckoutAtivo(ctx context.Context, usuarioID string) bool {
 <h2 id="confirme-a-importacao-e-teste-a-revogacao">6. Confirme a importação e teste a revogação</h2>
 <ol>
 <li>Faça commit de uma referência literal a <code>novo_checkout</code> em um arquivo Go da aplicação e execute a pipeline. Para uma flag importada, confira <code>imported=1</code> no log.</li>
-<li>Volte ao console, selecione o mesmo projeto e ambiente e abra <a href="https://flags.reverieflags.tech/gh-console#code-references">Referências de código</a>. Confirme repositório, commit, arquivo e linha. A análise tem cobertura parcial. Chaves montadas dinamicamente podem aparecer sem referência.</li>
+<li>Volte ao console, selecione o mesmo projeto e ambiente e abra <a href="https://app.reverieflags.tech/gh-console#code-references">Referências de código</a>. Confirme repositório, commit, arquivo e linha. A análise tem cobertura parcial. Chaves montadas dinamicamente podem aparecer sem referência.</li>
 <li>Em <strong>Integrar aplicação → Tokens de serviço do scanner</strong>, clique em <strong>Revogar token → Confirmar revogação</strong>. Rode novamente a pipeline com o mesmo valor na variável secreta. O resultado esperado é <strong>HTTP 401</strong> e <code>imported=0</code>.</li>
 <li>Para voltar a publicar, gere um token novo, substitua o segredo no Azure e execute a pipeline novamente. Em uma rotação programada, valide o token novo na pipeline antes de revogar o anterior.</li>
 </ol>
