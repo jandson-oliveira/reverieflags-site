@@ -68,7 +68,7 @@ th { background: #09252b; }
 <p>Use o Revarie Flags para ativar uma funcionalidade sem novo deploy depois que a aplicação estiver integrada à flag. Neste guia, você configura um checkout fictício em homologação, testa a liberação gradual, consulta a auditoria e conecta um repositório do Azure DevOps.</p>
 <h2 id="entre-na-beta-e-prepare-o-ambiente">1. Acesse a versão beta e prepare o ambiente</h2>
 <ol>
-<li>Abra o link do convite e entre com a conta Google correspondente ao e-mail convidado. O acesso à versão beta é por convite. <a href="https://flags.reverieflags.tech/app?login=1">Entrar no Revarie Flags</a></li>
+<li>Abra o link do convite e entre com a conta Google correspondente ao e-mail convidado. O acesso à versão beta é por convite. <a href="https://app.reverieflags.tech/app?login=1">Entrar no Revarie Flags</a></li>
 <li>No <a href="https://flags.reverieflags.tech/gh-console">console</a>, selecione a organização à qual recebeu acesso. Se recebeu um convite para uma equipe, confirme que a organização dessa equipe está selecionada no topo.</li>
 <li>Em <strong>Projetos</strong>, crie ou selecione o projeto da aplicação. Em <strong>Ambientes</strong>, crie ou selecione um ambiente de homologação.</li>
 <li>Em <strong>Feature Flags → Nova Flag</strong>, crie a flag <code>novo_checkout</code>. Comece com a flag desativada e salve. Use o seletor no topo para confirmar a organização, o projeto e o ambiente antes de editar.</li>
@@ -104,6 +104,12 @@ th { background: #09252b; }
 </tbody>
 </table>
 <p>Cada ambiente tem sua configuração. Alterar a flag em <code>staging</code> aplica a mudança naquele ambiente. Ao passar para produção, selecione o ambiente correspondente e siga o fluxo de aprovação da sua equipe.</p>
+<h3 id="altere-ou-recupere-sua-senha">Altere ou recupere sua senha</h3>
+<ul>
+<li><strong>Alterar senha.</strong> No console, abra <strong>Meu perfil → Minha conta → Alterar senha</strong>. Na página de segurança do Clerk, selecione <strong>Update password</strong>.</li>
+<li><strong>Esqueci minha senha.</strong> Na <a href="https://app.reverieflags.tech/app?login=1">tela de login</a>, clique em <strong>Esqueci minha senha → Continuar para recuperar a senha</strong>. No portal, informe seu e-mail, avance e selecione <strong>Forgot password?</strong> para pedir um código por e-mail. Digite o código no portal e escolha uma nova senha.</li>
+</ul>
+<p>A recuperação é para quem já tem uma conta. A versão beta continua só por convite.</p>
 <h3 id="convide-a-equipe">Convide a equipe</h3>
 <p>Como <strong>Proprietário</strong>, abra <strong>Equipe e Acessos</strong>, informe o e-mail, selecione o perfil e confirme <strong>Enviar convite</strong>. Use <strong>Leitor</strong> para quem precisa consultar, <strong>Editor</strong> para quem precisa configurar flags e <strong>Proprietário</strong> para quem administra a equipe e as credenciais. A pessoa convidada deve abrir o convite com o mesmo e-mail.</p>
 <h2 id="simule-libere-e-acompanhe-uma-flag">2. Simule, libere e acompanhe uma flag</h2>
